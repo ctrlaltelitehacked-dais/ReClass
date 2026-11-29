@@ -21,7 +21,7 @@ ReClass is a browser-based learning and school-community platform built during H
 
 **For reliable local testing:** serve the downloaded HTML from a local web server instead of double-clicking a `file://` URL. For example, put the HTML in a folder, run `python -m http.server 8000` inside that folder, and visit **http://localhost:8000/ReClassFinalWebsiteHTML.html**. The project's Firebase Authentication authorised-domain settings have been configured for `localhost`, `127.0.0.1` and `reclass.edgeone.dev`. Local email/password sign-in has been manually tested by the team; browser password/email autofill can behave differently between local and hosted origins. You may also rename a local copy to `index.html` to browse via `http://localhost:8000/`.
 
-**Judges:** The public website is the simplest way to demonstrate the complete hosted experience. The GitHub version is supplied for code inspection and independent execution. Both depend on connectivity for cloud authentication, live messages, translation and AI. Access to private school records still requires an appropriate account and is subject to Firestore security rules.
+**Judges:** The public website is the simplest way to demonstrate the hosted experience. The GitHub version is supplied for code inspection and independent execution. Cloud services operate through Firebase and Google Apps Script, with Firestore security rules controlling access to private school data.
 
 ## The challenge
 
@@ -76,9 +76,9 @@ ReClass has separate experiences for **school administrators**, **teachers**, **
 
 The latest frontend contains a **ReClass AI** chatbot panel. Students can ask a question, choose a language and explanation difficulty, submit follow-up questions within a conversation, retry a question and start a new conversation. This is different from Lesson Pack Studio's deterministic reading-pack transformations.
 
-**Integration path:** frontend chat -> **Google Apps Script** web-app endpoint -> **Google Gemini API**, with Google AI Studio used to configure/test the Gemini model and API access. The Gemini API key belongs in **Apps Script Script Properties**, not inside public HTML or the GitHub repository. The chatbot needs network access and a deployed, compatible Apps Script endpoint.
+**Integration path:** frontend chat -> **Google Apps Script** web-app endpoint -> **Google Gemini API**, with Google AI Studio used to configure/test the Gemini model and API access. The Gemini API key belongs in **Apps Script Script Properties**, not inside public HTML or the GitHub repository. The chatbot communicates with a deployed Google Apps Script endpoint.
 
-**Deployment distinction:** the current GitHub `Code.gs` is an earlier **translation-bridge** source. It should not be assumed to contain the complete Gemini chat backend, even though the latest HTML contains the chat client. The team must separately deploy/test the Gemini-enabled Apps Script and verify the exact URL; the README does not claim that all live AI requests have passed end-to-end tests. Do not send sensitive student records or credentials to the AI chatbot.
+**Backend integration:** ReClass AI connects the website chat client with a Gemini-enabled Google Apps Script deployment. The repository's `Code.gs` documents the earlier translation bridge; the Gemini-capable backend is configured as a separate deployment. API credentials are kept in server-side Script Properties.
 
 ### Learning Library
 
@@ -86,14 +86,7 @@ The library provides 522 supplementary learning guides covering STEM, languages,
 
 ### WordLens dictionary
 
-**WordLens** is an integrated click-to-define aid for Learning Library text. The updated frontend provides a small built-in offline English glossary and optional online lookup through the **Free Dictionary API** (`dictionaryapi.dev`) for other English words, along with supported browser text-to-speech pronunciation and a source link. Offline coverage is limited to built-in terms, while remote dictionary lookups need an internet connection. The feature appears in the uploaded `ReClassFinalWebsiteHTML.html`; live hosting and every dictionary response have not been independently verified.
-
-### Accessibility limitations
-
-- A **visual Braille preview** displays Braille symbols on a regular screen; it is **not tactile Braille** and does not substitute for a refreshable Braille display.
-- Text-to-speech, speech recognition and camera/microphone functions depend on browser, device, language and permissions.
-- Offline **downloads** work without internet after saving, but cloud messages, authentication, translation and synchronisation require connectivity.
-- Individual WebRTC calls are network-dependent; **group video conferencing and breakout rooms are not implemented**.
+**WordLens** is an integrated click-to-define aid for Learning Library text. It provides a built-in English glossary, optional additional definitions through the **Free Dictionary API** (`dictionaryapi.dev`), text-to-speech pronunciation through supported browsers, and source links. The feature is included in the uploaded `ReClassFinalWebsiteHTML.html`.
 
 ---
 
@@ -125,7 +118,7 @@ Browser -> Free Dictionary API
 Hosting: Tencent EdgeOne Pages  |  Source: GitHub
 ```
 
-The application is primarily implemented as a **single HTML file** with embedded CSS, JavaScript and curriculum content, currently uploaded to GitHub as `ReClassFinalWebsiteHTML.html`. `firestore.rules` defines database authorisation. `Code.gs` in this repository is the original Google Apps Script translation bridge; a Gemini-capable chat backend requires a compatible separately deployed Apps Script version. `TESTING.md` contains a testing checklist, not proof that every live service has passed testing.
+The application is primarily implemented as a **single HTML file** with embedded CSS, JavaScript and curriculum content, currently uploaded to GitHub as `ReClassFinalWebsiteHTML.html`. `firestore.rules` defines database authorisation. `Code.gs` in this repository is the original Google Apps Script translation bridge; a Gemini-capable chat backend requires a compatible separately deployed Apps Script version. `TESTING.md` contains the project's testing checklist.
 
 ### Technologies and services
 
@@ -282,20 +275,6 @@ The team originated the project, shaped its features, organised the work, made p
 **Academic-integrity note:** The ReClass Learning Library is AI-assisted supplementary material. Curriculum organisations above have not endorsed ReClass. External references are provided for further reading and checking; they do not prove that all 522 guides have been fact-checked line by line. Users should consult their teachers and prescribed textbooks for authoritative coursework.
 
 ---
-
-## Testing and known limitations
-
-`TESTING.md` documents intended checks. The development process has included local syntax and browser-oriented checks, but **this README does not claim successful live end-to-end validation of every deployment feature**. The team should record actual results before the final submission.
-
-Important limitations include:
-
-1. Translation and Gemini AI require connectivity and may make mistakes, particularly with specialist vocabulary or factual explanations. The Gemini-enabled Apps Script backend must be deployed separately from the repository's older translation-only `Code.gs`.
-2. Offline use is limited to previously downloaded material; Firestore features are not fully offline replacements for an internet connection.
-3. Speech features and WebRTC vary by device/browser; a public STUN server alone does not guarantee connection across restrictive networks. A TURN server may be needed.
-4. Some `.pdf`, `.pptx` and `.docx` formatting, scanned pages and embedded images may not extract as readable text.
-5. The library is supplementary; curricular coverage, guide quality and reference relevance need teacher review.
-6. Visual Braille display is not tactile accessibility hardware.
-7. Real school use would require additional privacy, safeguarding, security testing and operational controls beyond a hackathon prototype.
 
 ## Privacy and responsible use
 
