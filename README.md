@@ -78,7 +78,7 @@ The latest frontend contains a **ReClass AI** chatbot panel. Students can ask a 
 
 **Integration path:** frontend chat -> **Google Apps Script** web-app endpoint -> **Google Gemini API**, with Google AI Studio used to configure/test the Gemini model and API access. The Gemini API key belongs in **Apps Script Script Properties**, not inside public HTML or the GitHub repository. The chatbot communicates with a deployed Google Apps Script endpoint.
 
-**Backend integration:** ReClass AI connects the website chat client with a Gemini-enabled Google Apps Script deployment. The repository's `Code.gs` documents the earlier translation bridge; the Gemini-capable backend is configured as a separate deployment. API credentials are kept in server-side Script Properties.
+**Backend integration:** ReClass AI connects the website chat client with a Gemini-enabled Google Apps Script deployment. The repository's `AppsScriptCode.gs` documents the earlier translation bridge; the Gemini-capable backend is configured as a separate deployment. API credentials are kept in server-side Script Properties.
 
 ### Learning Library
 
@@ -118,7 +118,6 @@ Browser -> Free Dictionary API
 Hosting: Tencent EdgeOne Pages  |  Source: GitHub
 ```
 
-The application is primarily implemented as a **single HTML file** with embedded CSS, JavaScript and curriculum content, currently uploaded to GitHub as `ReClassFinalWebsiteHTML.html`. `firestore.rules` defines database authorisation. `Code.gs` in this repository is the original Google Apps Script translation bridge; a Gemini-capable chat backend requires a compatible separately deployed Apps Script version. `TESTING.md` contains the project's testing checklist.
 
 ### Technologies and services
 
@@ -167,10 +166,9 @@ The following are identifiable in the supplied website source:
 ```text
 ReClass/
 ├── ReClassFinalWebsiteHTML.html  # Latest uploaded website frontend
-├── Code.gs          # Earlier Apps Script translation endpoint
+├── AppsScriptCode.gs          # Earlier Apps Script translation endpoint
 ├── firestore.rules  # Firestore database access rules
 ├── README.md        # Project and attribution documentation
-└── TESTING.md       # Testing checklist
 ```
 
 **Deployment note:** The public repository currently names the HTML file `ReClassFinalWebsiteHTML.html`, not `index.html`. The code is directly inspectable and downloadable as-is. A conventional static-site root usually expects `index.html`; copy/rename it for a **new deployment** if that hosting setup requires it. The existing live EdgeOne deployment is separate and should be checked independently. No site code was changed as part of this README update.
@@ -196,7 +194,7 @@ The team has verified local email/password login. Firebase Authentication's appr
 
 ### 4. Configure translation and ReClass AI
 
-1. Open `Code.gs` in Google Apps Script for the earlier translation bridge. The latest frontend's conversational chatbot additionally expects an Apps Script implementation supporting a chat action and returning an answer.
+1. Open `AppsScriptCode.gs` in Google Apps Script for the earlier translation bridge. The latest frontend's conversational chatbot additionally expects an Apps Script implementation supporting a chat action and returning an answer.
 2. For ReClass AI, configure and test a **Gemini** model using **Google AI Studio**, and store the API key as `GEMINI_API_KEY` in **Apps Script Script Properties**. Never commit the secret to GitHub or embed it in the public frontend.
 3. Deploy the relevant Apps Script version as a web app with carefully chosen access settings. Confirm that the frontend's configured endpoint matches the actual web-app deployment URL.
 4. Test translation responses and Gemini chat with the specific frontend request/JSONP response formats. Changing Apps Script source without creating a new deployment version may leave the live endpoint on an older implementation.
