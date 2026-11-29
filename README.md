@@ -37,6 +37,7 @@ ReClass has separate experiences for **school administrators**, **teachers**, **
 | Continuity | Study Ahead, Understanding Signals, Recovery Compass and Learning Continuity Passport |
 | Offline | Download supported lesson text for reading without a connection |
 | Organisation | Class calendars, deadlines, event scheduling and calendar export |
+| WordLens dictionary | Click words in Learning Library guides for an on-page definition, optional pronunciation and further reading (in the updated website build; confirm deployment) |
 
 ### Student-focused innovations
 
@@ -45,6 +46,10 @@ ReClass has separate experiences for **school administrators**, **teachers**, **
 ### Learning Library
 
 The library provides 522 supplementary learning guides covering STEM, languages, humanities and other school subjects, with pathways such as Cambridge/IGCSE, CBSE, ICSE/ISC, IB, Maharashtra, NIOS and general study. Topic coverage and grade mappings are **not claims of complete official syllabus coverage**. Guides may contain AI-assisted explanations, practice prompts, worked examples and model answers. The UI includes topic-related and curriculum-related **reference links**, but these are **not source-by-source verification of every sentence**.
+
+### WordLens dictionary (updated website build)
+
+**WordLens** is an integrated click-to-define aid for Learning Library text. The updated website build provides a small built-in offline glossary, optional online dictionary lookup for additional English words, pronunciation through supported browser speech functions and source links. Offline coverage is limited to glossary terms; online lookups require internet access. **WordLens was added to a newer website file and has not been verified as deployed from this repository's current `index (10).html`.**
 
 ### Accessibility limitations
 
@@ -123,12 +128,14 @@ The following are identifiable in the supplied website source:
 
 ```text
 ReClass/
-├── index.html       # Main website (add/restore before a static-host deployment)
+├── index (10).html  # Website uploaded to GitHub as of 29 Nov 2026
 ├── Code.gs          # Google Apps Script translation endpoint
 ├── firestore.rules  # Firestore database access rules
 ├── README.md        # Project and attribution documentation
 └── TESTING.md       # Testing checklist
 ```
+
+**Deployment note:** A conventional static site expects the website entry point to be named `index.html`. The repository currently contains `index (10).html` instead. Rename or copy the latest verified website file to `index.html` before relying on root-directory static hosting. The separate WordLens-enhanced download has not yet been committed to this repository.
 
 
 
@@ -168,7 +175,7 @@ Register a school administrator, invite a teacher and students, approve membersh
 | UI/UX design direction | Ctrl Alt Elite |
 | Frontend coding | ChatGPT |
 | Backend development | ChatGPT |
-| Debugging and refinement | Ctrl Alt Elite, with ChatGPT technical support |
+| Debugging, testing and product refinement | Ctrl Alt Elite, assisted by ChatGPT for technical troubleshooting |
 | Learning Library | ChatGPT-generated; team review and source checking |
 | Documentation and technical support | ChatGPT |
 | Logo generation | ChatGPT |
@@ -242,6 +249,8 @@ ReClass is a hackathon prototype. Do not upload real student records, private as
 - Better handling of scanned documents and complex presentations.
 - More robust WebRTC calls with secure TURN support.
 - Expanded accessibility testing with assistive-technology users.
+- Secure multiple-account switching for households with several children; the current site uses sign-out and sign-in and does not include a saved-account selector.
+- ReClassGPT or AI lesson support, once a properly secured server-side integration is built and tested.
 - Additional classroom analytics and student feedback loops.
 
 ---
