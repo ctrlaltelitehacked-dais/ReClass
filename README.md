@@ -130,7 +130,7 @@ ReClass/
 └── TESTING.md       # Testing checklist
 ```
 
-> **Repository status note (29 Nov 2026):** The previous file named `index (9).html` was intentionally deleted. Before deploying, ensure the latest complete website is uploaded as **`index.html`** at the repository root. The README itself does not deploy the website.
+
 
 ### 2. Configure Firebase
 
@@ -161,18 +161,19 @@ Register a school administrator, invite a teacher and students, approve membersh
 
 **AI tool used: [OpenAI ChatGPT](https://chatgpt.com/).** AI was used extensively during this hackathon as a development and writing assistant. We disclose it because the submitted source includes AI-assisted code and educational content; the work should **not** be represented as entirely hand-coded or independently authored without AI.
 
-| Task | How ChatGPT was used |
+| Area | Contribution |
 |---|---|
-| Problem exploration | Brainstorming approaches to the three educational barriers and refining feature priorities |
-| Product design | Proposing role-specific workflows, feature lists, navigation structures and accessible reading interactions |
-| Coding | Generating, editing and integrating substantial HTML, CSS and JavaScript for the website |
-| Firebase/App Script | Assisting with authentication/database integration patterns, Firestore rules and the translation bridge |
-| Debugging and testing | Suggesting fixes, writing checks and analysing browser or syntax-test findings |
-| Learning content | Assisting with explanations, worked examples, quizzes and educational guide structure |
-| Documentation | Drafting README text, feature explanations, source-attribution notes and hackathon presentation material |
-| Visual identity | AI-assisted logo generation was used during the project; the hosted favicon uses the team's selected image |
+| Ideation and problem selection | Ctrl Alt Elite |
+| Feature conceptualisation | Ctrl Alt Elite |
+| UI/UX design direction | Ctrl Alt Elite |
+| Frontend coding | ChatGPT |
+| Backend development | ChatGPT |
+| Debugging and refinement | Ctrl Alt Elite, with ChatGPT technical support |
+| Learning Library | ChatGPT-generated; team review and source checking |
+| Documentation and technical support | ChatGPT |
+| Logo generation | ChatGPT |
 
-**Human contribution:** The Ctrl Alt Elite team selected the problem and final feature direction, directed iterations, assembled and submitted the prototype, configured services and reviewed the project's suitability for the challenge. AI suggestions and generated content still require human review and live testing. No custom-trained AI model or proprietary fine-tuning dataset is used by the website. The deployed Lesson Pack Studio is not a generative-AI service.
+The team directs the product and reviews the implementation. AI-generated content requires verification; team review does not imply every guide has been independently fact-checked. No custom-trained model is used by the existing website.
 
 ### Templates, datasets and other sources
 
