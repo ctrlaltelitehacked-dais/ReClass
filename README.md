@@ -66,7 +66,7 @@ ReClass has separate experiences for **school administrators**, **teachers**, **
 
 - **School setup and access:** administrators create their school, share distinct teacher/student invitation codes, manage approvals, including bulk approval, and manage school membership.
 - **Teaching workflow:** teachers create subject/grade/curriculum classrooms, manage rosters, publish announcements and lessons, and attach supported documents. PDF, Word and PowerPoint text can be extracted for supported reading tools; original downloads are offered where possible.
-- **Assignments and grading:** teachers set deadlines, students submit written responses, teachers provide marks and feedback, and learners can review grades/report cards. Do not assume general-purpose assignment file attachments are supported.
+- **Assignments and grading:** Teachers can create assignments, set deadlines and maximum marks, review student submissions, award grades and provide personalised feedback. Students can submit written responses, upload attachments or combine both. Supported attachments include PDFs, Word documents, PowerPoint presentations, text files and images. Teachers can download submitted files directly when reviewing and grading assignments.
 - **Class and private messages:** class channels, direct conversations and group threads support search, message reply/quote, copy, forwarding, author edits (with edited indicators), removal and a locally stored pinned-message shortcut. Authorised staff moderation and original-message retention can apply; removal is not a guarantee of permanent erasure.
 - **Meetings and calls:** the site includes 1:1 WebRTC call UI with microphone mute, camera toggle, speaker mute, elapsed timer and fullscreen controls, alongside external meeting links. Group video/breakout rooms are not implemented; real network connectivity and permissions determine whether a call connects.
 - **Shared notes:** participants can collaborate through school notes with reader/editor permission choices.
@@ -91,7 +91,7 @@ The library provides 522 supplementary learning guides covering STEM, languages,
 ---
 
 ## Technical architecture
-
+**Assignment file submissions:** Students can upload up to four attachments, with a combined size limit of 5 MB per submission. Files are stored in Cloud Firestore using chunked data storage, with security rules restricting access to the submitting student, authorised classroom teachers and school administrators.
 ```text
 Student / Teacher / Administrator / Guest
                    |
